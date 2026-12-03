@@ -12,7 +12,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const FORECAST =
-  "BTC closes Dec 6 (UTC) at $53,800. Dec 3's 4x-volume flush broke the $57.8k-60k range and wicked to $50.7k; flushes that size bounce, but the old floor caps it. Wrong below $50.7k; band ±4%.";
+  "BTC closes Dec 6 (UTC) at $53,800. Dec 3's 4x-volume flush broke the $57.8k-60k range and wicked to $50.7k; flushes like that usually bounce, but the old floor caps it. Call fails if $50.7k breaks or $57.8k is reclaimed; band ±4%.";
 
 const MAX_CHARS = 280;
 
