@@ -8,15 +8,19 @@
 //   Nov 30 - Dec 2 held a 58k - 61.4k range; Dec 3 first leg down to a 50.9k low.
 //   Dec 4: 50k support gave way; the 20:00 4h candle closed at its low, 48.6k, and the slide accelerated.
 //   Dec 5: second flush to a 42.6k wick (00:00 4h candle), bounce to ~44.9k; 24h volume ~$103B, still elevated.
-// Reasoning: after a two-leg, ~25% drop the second flush usually gets a relief bounce, but thin weekend
-// liquidity tends to chop rather than trend, and the 48.6k breakdown level caps the bounce; the close
-// lands near the middle of the 42.6k - 48.6k range, at 45.6k.
-// Superseded call (Dec 3 data): 53,800, invalidated when 50.7k broke on Dec 4.
+// Refresh, CoinGecko 30-min OHLC and spot read 2026-12-05 13:10 UTC:
+//   The bounce stalled at 45.3k (09:00); 11:00 probed 42.3k; 12:30 broke the 42.6k wick low;
+//   13:00 printed 41.3k; spot 41,401, -20% in 24h.
+// Reasoning: a third leg has turned 42.6k from floor into ceiling. Each earlier flush bounced only
+// ~5% and then failed, and thin weekend liquidity favours chop over a V-shaped recovery, so the
+// close settles just under spot as selling slows below that ceiling: 40.8k, band ±5% (38.8k - 42.8k).
+// Superseded calls: 53,800 (Dec 3 data, invalidated when 50.7k broke on Dec 4) and 45,600
+// (Dec 5 08:23 data, invalidated when 42.6k broke at 12:30 on Dec 5).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const FORECAST =
-  "BTC closes Dec 6 (UTC) at $45,600: a two-leg flush took it from $60k to a $42.6k wick on Dec 5, and with the bounce holding ~$44.9k, thin weekend liquidity favours chop under the broken $48.6k level. Wrong if $42.6k breaks or $48.6k is reclaimed; band ±5%.";
+  "BTC closes Dec 6 (UTC) at $40,800: a third leg from $60k broke the $42.6k low today and hit $41.3k, and in thin weekend liquidity that broken floor caps any bounce as selling slows. Wrong if $42.6k is reclaimed or $39k breaks; band ±5%.";
 
 const MAX_CHARS = 280;
 
