@@ -16,7 +16,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const FORECAST =
-  "BTC closes Dec 6 (UTC) at $45,600. A two-leg flush took it from $60k to a $42.6k wick on Dec 5; the bounce holds ~$44.9k, and thin weekend liquidity favours chop under the broken $48.6k level. Wrong if $42.6k breaks or $48.6k is reclaimed; band ±5%.";
+  "BTC closes Dec 6 (UTC) at $45,600: a two-leg flush took it from $60k to a $42.6k wick on Dec 5, and with the bounce holding ~$44.9k, thin weekend liquidity favours chop under the broken $48.6k level. Wrong if $42.6k breaks or $48.6k is reclaimed; band ±5%.";
 
 const MAX_CHARS = 280;
 
@@ -25,6 +25,9 @@ function checkGate(text: string): void {
   if (text.trim().length === 0) throw new Error("forecast is only white space");
   if (chars > MAX_CHARS) throw new Error(`forecast is ${chars} chars; gate allows ${MAX_CHARS}`);
   if (!/\$\d{2},\d{3}\b/.test(text)) throw new Error("forecast must name a definite USD price");
+  // Brief: the price plus "a sentence or two of reasoning"; keep the whole text to 1-2 sentences.
+  const sentences = (text.match(/[.!?](?=\s|$)/g) ?? []).length;
+  if (sentences < 1 || sentences > 2) throw new Error(`forecast has ${sentences} sentences; keep it to 1-2`);
 }
 
 checkGate(FORECAST);
